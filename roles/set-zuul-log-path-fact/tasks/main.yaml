@@ -1,0 +1,3 @@
+- name: Set log path for a build
+  set_fact:
+    zuul_log_path: "{{ zuul.build[:3] }}/{{ zuul.tenant}}/{{ zuul.build }}"

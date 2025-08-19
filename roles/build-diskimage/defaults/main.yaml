@@ -1,0 +1,17 @@
+build_diskimage_command: "{{ ensure_dib_command }}"
+# If used within a non-image-build context this variable needs to be explicitly
+# defined. The role uses a 'mandatory' filter to ensure it is set
+build_diskimage_image_name: "{{ zuul.image_build_name }}"
+
+build_diskimage_formats:
+  - qcow2
+
+build_diskimage_elements:
+  - ubuntu
+  - vm
+
+build_diskimage_image_root: "{{ ansible_user_dir }}/dib-images"
+build_diskimage_logs_dir: "{{ ansible_user_dir }}/zuul-output/logs"
+build_diskimage_retry_limit: 0
+build_diskimage_retry_delay: 120
+build_diskimage_environment: {}
